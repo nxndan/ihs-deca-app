@@ -68,7 +68,7 @@ export function RecForm() {
   if (status === "sent") {
     return (
       <div className="glass-edge rounded-2xl p-8 text-center">
-        <CheckCircle2 className="mx-auto h-12 w-12 text-gold" />
+        <CheckCircle2 className="mx-auto h-12 w-12 text-royal-bright" />
         <h2 className="mt-4 font-heading text-2xl font-bold">Request sent</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
           Your questionnaire has been emailed to Mr. Chiles. He&apos;ll follow up

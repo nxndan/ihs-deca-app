@@ -6,8 +6,8 @@
 /* ============================================================
    IHS DECA — DESIGN SYSTEM
    "Knights after dark": a violet-black ground, chalk-white type,
-   one royal violet for anything you can press, and a muted
-   trophy gold kept for achievement and the active page.
+   and the school's royal purple for actions, accents and the
+   active page.
    Display: Big Shoulders (varsity, condensed). Body: Instrument Sans.
    ============================================================ */
 @theme inline {
@@ -43,10 +43,8 @@
 
   /* Brand */
   --color-royal: #7047e0;
-  --color-royal-bright: #8462ec;
+  --color-royal-bright: #9273f0;
   --color-royal-deep: #5530c0;
-  --color-gold: #d8b25a;
-  --color-gold-soft: #e9d29a;
 
   /* Legacy names used across components, folded into the two brand hues. */
   --color-purple: #7047e0;
@@ -124,10 +122,6 @@
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
 }
-@keyframes route-loader-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
 @keyframes loader-pulse {
   0%, 100% { opacity: 0.85; transform: scale(1); }
   50%      { opacity: 1; transform: scale(1.04); }
@@ -187,7 +181,7 @@
   a { text-underline-offset: 3px; }
 
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-royal-bright);
     outline-offset: 2px;
     border-radius: var(--radius-sm);
   }
@@ -308,8 +302,6 @@
   .animate-modal-in { animation: modal-in 0.18s ease-out both; }
   .logo-spin { animation: logo-spin 18s linear infinite; }
 
-  .route-loader { animation: route-loader-in 0.15s ease-out both; }
-  .route-loader__mark { animation: loader-pulse 1s ease-in-out infinite; }
   .loading-dots::after {
     content: "";
     animation: loading-dots 1.2s steps(1) infinite;
@@ -327,7 +319,7 @@
     inset: -20%;
     background:
       radial-gradient(40% 35% at 30% 40%, rgba(112, 71, 224, 0.45), transparent 70%),
-      radial-gradient(30% 30% at 72% 62%, rgba(216, 178, 90, 0.18), transparent 70%),
+      radial-gradient(30% 30% at 72% 62%, rgba(146, 115, 240, 0.2), transparent 70%),
       radial-gradient(60% 50% at 50% 110%, rgba(85, 48, 192, 0.35), transparent 70%);
     animation: stage-drift 22s ease-in-out infinite;
   }
@@ -352,7 +344,7 @@
     height: 0.82em;
     margin-left: 0.06em;
     vertical-align: -0.04em;
-    background: var(--color-gold);
+    background: var(--color-royal-bright);
     animation: caret-blink 1s steps(1) infinite;
   }
 }

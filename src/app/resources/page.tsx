@@ -34,7 +34,7 @@ export default function ResourcesPage() {
               className="group grid gap-1 py-5 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-6"
             >
               <span>
-                <span className="block text-lg font-semibold text-foreground underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-gold">
+                <span className="block text-lg font-semibold text-foreground underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-royal-bright">
                   {c.title}
                 </span>
                 <span className="mt-1 block text-[0.9375rem] text-muted-foreground">

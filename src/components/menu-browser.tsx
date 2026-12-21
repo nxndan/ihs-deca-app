@@ -58,7 +58,7 @@ function MenuCard({ item }: { item: MenuItem }) {
       {/* Product image */}
       <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-border p-4">
         {tag && (
-          <span className="absolute left-2 top-2 z-10 rounded-sm bg-gold px-2 py-0.5 text-xs font-semibold text-[#120f1a]">
+          <span className="absolute left-2 top-2 z-10 rounded-sm bg-royal px-2 py-0.5 text-xs font-semibold text-white">
             {tag}
           </span>
         )}
@@ -224,7 +224,7 @@ export function MenuBrowser() {
               return (
                 <section key={section.id}>
                   <div className="mb-4 flex items-center gap-2.5">
-                    <Icon className="h-5 w-5 text-gold" />
+                    <Icon className="h-5 w-5 text-royal-bright" />
                     <h2 className="font-heading text-xl font-bold tracking-tight">
                       {section.label}
                     </h2>

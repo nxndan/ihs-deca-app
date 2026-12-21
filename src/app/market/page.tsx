@@ -116,7 +116,7 @@ function ShiftPanel({
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-            <Icon className="h-4 w-4 shrink-0 text-gold" />
+            <Icon className="h-4 w-4 shrink-0 text-royal-bright" />
             {shift.label}
           </div>
           <div className="mt-0.5 whitespace-nowrap text-[11px] text-muted-foreground">

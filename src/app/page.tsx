@@ -1,7 +1,11 @@
 import { HeroVideo } from "@/components/home/hero-video";
 import { TypeLoop } from "@/components/home/type-loop";
 
-const TITLES = ["IHS DECA", "26-27 District 7 Chapter of the Year"];
+const TITLES = [
+  "IHS DECA",
+  "26-27 District 7 Chapter of the Year",
+  "Gold certified School-Based Enterprise",
+];
 
 export default function Home() {
   return (

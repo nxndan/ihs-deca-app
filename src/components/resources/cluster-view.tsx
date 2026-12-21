@@ -45,7 +45,7 @@ export function ClusterView({ cluster }: { cluster: Cluster }) {
             className={cn(
               "-mb-px min-h-11 border-b-2 text-[0.9375rem] font-medium transition-colors",
               active === s.id
-                ? "border-gold text-foreground"
+                ? "border-royal-bright text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground"
             )}
           >
