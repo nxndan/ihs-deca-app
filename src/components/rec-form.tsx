@@ -86,16 +86,17 @@ export function RecForm() {
           key={section.title}
           className="glass-edge rounded-2xl p-5 sm:p-6"
         >
-          <legend className="px-1 font-heading text-lg font-bold tracking-tight">
+          {/* Floated so the title sits inside the panel instead of on its border. */}
+          <legend className="float-left w-full font-heading text-2xl font-bold leading-tight">
             {section.title}
           </legend>
           {section.description && (
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="clear-both pt-1.5 text-sm text-muted-foreground">
               {section.description}
             </p>
           )}
 
-          <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="clear-both grid grid-cols-1 gap-5 pt-4 sm:grid-cols-2">
             {section.fields.map((field) => (
               <FieldRow
                 key={field.id}

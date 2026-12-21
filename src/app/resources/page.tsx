@@ -13,7 +13,7 @@ export default function ResourcesPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-12">
       {/* Header */}
-      <header className="page-head !mb-0">
+      <header className="page-head">
         <h1 className="page-title">Competition resources</h1>
         <p className="page-lede">{GENERAL.blurb}</p>
       </header>

@@ -13,7 +13,7 @@ export default function MenuPage() {
   return (
     <div className="space-y-10">
       {/* Header */}
-      <header className="page-head !mb-0">
+      <header className="page-head">
         <h1 className="page-title">Knights&apos; Market</h1>
         <p className="page-lede">
           Snacks, drinks, and merch from the chapter&apos;s student-run store.

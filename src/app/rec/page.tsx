@@ -14,7 +14,7 @@ export default function RecPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-8">
       {/* Header */}
-      <header className="page-head !mb-0">
+      <header className="page-head">
         <h1 className="page-title">Letter of recommendation request</h1>
         <p className="page-lede">
           We know it looks long, but the more information you provide, the better

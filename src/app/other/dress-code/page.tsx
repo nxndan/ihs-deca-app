@@ -46,7 +46,7 @@ function Item({ children }: { children: React.ReactNode }) {
 export default function DressCodePage() {
   return (
     <div className="mx-auto max-w-4xl space-y-12">
-      <header className="page-head !mb-0">
+      <header className="page-head">
         <h1 className="page-title">Dress code</h1>
         <p className="page-lede">
           What to wear at every DECA competition. Competitors who are out of
