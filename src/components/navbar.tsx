@@ -32,7 +32,7 @@ function Underline({ active }: { active: boolean }) {
   return (
     <span
       className={cn(
-        "pointer-events-none absolute inset-x-3 -bottom-px h-0.5 bg-gold transition-opacity duration-150",
+        "pointer-events-none absolute inset-x-3 -bottom-px h-0.5 bg-royal-bright transition-opacity duration-150",
         active ? "opacity-100" : "opacity-0 group-hover:opacity-40"
       )}
     />

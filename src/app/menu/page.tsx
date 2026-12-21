@@ -24,7 +24,7 @@ export default function MenuPage() {
       <div className="grid gap-10 sm:grid-cols-2">
         <div>
           <h2 className="section-title flex items-center gap-2 border-b border-border pb-3">
-            <Clock className="h-5 w-5 text-gold" />
+            <Clock className="h-5 w-5 text-royal-bright" />
             Hours
           </h2>
           <ul className="mt-4 space-y-2">
@@ -42,7 +42,7 @@ export default function MenuPage() {
 
         <div>
           <h2 className="section-title flex items-center gap-2 border-b border-border pb-3">
-            <Wallet className="h-5 w-5 text-gold" />
+            <Wallet className="h-5 w-5 text-royal-bright" />
             Payment
           </h2>
           <ul className="mt-4 space-y-2">
