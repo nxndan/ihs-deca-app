@@ -4,7 +4,7 @@ import { Check, X } from "lucide-react";
 export const metadata: Metadata = {
   title: "Dress Code",
   description:
-    "IHS DECA competition dress code — required attire for male and female competitors and what not to wear.",
+    "IHS DECA competition dress code: required attire for male and female competitors and what not to wear.",
 };
 
 const MALE = [
@@ -12,16 +12,16 @@ const MALE = [
   "Suit pants or dress slacks that match the coat (beige works too).",
   "Belt in a neutral color.",
   "Collared dress shirt in a neutral color.",
-  "Necktie — keep the color and pattern modest and not distracting.",
+  "Necktie: keep the color and pattern modest and not distracting.",
   "Dress shoes in black or brown.",
 ];
 
 const FEMALE = [
-  "No neckwear required — an ascot or scarf is welcome if you'd like.",
-  'Flats, pumps, or heels no higher than 2" — be ready to walk in them.',
+  "No neckwear required. An ascot or scarf is welcome if you'd like.",
+  'Flats, pumps, or heels no higher than 2". Be ready to walk in them.',
   "Plain or painted nails are fine; avoid fake nails.",
   "Modest, simple jewelry is allowed.",
-  "We frown on skirts (too often worn inappropriately) — stick to pants. :)",
+  "We frown on skirts (too often worn inappropriately), so stick to pants. :)",
 ];
 
 const DONT = [
@@ -36,8 +36,8 @@ const DONT = [
 
 function Item({ children }: { children: React.ReactNode }) {
   return (
-    <li className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
-      <Check className="mt-0.5 h-4 w-4 shrink-0 text-foreground/50" />
+    <li className="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-foreground/85">
+      <Check className="mt-1 h-4 w-4 shrink-0 text-gold" />
       <span>{children}</span>
     </li>
   );
@@ -45,29 +45,25 @@ function Item({ children }: { children: React.ReactNode }) {
 
 export default function DressCodePage() {
   return (
-    <div className="mx-auto max-w-4xl space-y-10">
-      <header>
-        <p className="eyebrow">Competition</p>
-        <h1 className="mt-3 text-4xl tracking-tight sm:text-5xl">Dress Code</h1>
+    <div className="mx-auto max-w-4xl space-y-12">
+      <header className="page-head !mb-0">
+        <h1 className="page-title">Dress code</h1>
+        <p className="page-lede">
+          What to wear at every DECA competition. Competitors who are out of
+          dress code are disqualified.
+        </p>
       </header>
 
-      {/* Key rule — neutral callout with a single purple accent edge. */}
-      <div className="rounded-lg border border-border border-l-2 border-l-royal bg-surface-1 p-5">
-        <p className="text-base font-semibold text-foreground">
-          Not in dress code? Disqualified from competition.
-        </p>
-      </div>
-
       {/* Male / Female */}
-      <div className="grid gap-5 md:grid-cols-2">
-        <section className="rounded-lg border border-border bg-surface-1 p-6">
-          <h2 className="text-xl">Male</h2>
+      <div className="grid gap-12 md:grid-cols-2">
+        <section>
+          <h2 className="section-title border-b border-border pb-3">Male</h2>
           <ul className="mt-5 space-y-3.5">
             {MALE.map((t) => (
               <Item key={t}>{t}</Item>
             ))}
             <Item>
-              Dark dress socks matching your pants —{" "}
+              Dark dress socks matching your pants.{" "}
               <span className="font-semibold text-foreground">
                 do not skip this.
               </span>
@@ -75,9 +71,9 @@ export default function DressCodePage() {
           </ul>
         </section>
 
-        <section className="rounded-lg border border-border bg-surface-1 p-6">
-          <h2 className="text-xl">Female</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
+        <section>
+          <h2 className="section-title border-b border-border pb-3">Female</h2>
+          <p className="mt-4 text-[0.9375rem] text-muted-foreground">
             Everything the males wear, with these exceptions:
           </p>
           <ul className="mt-5 space-y-3.5">
@@ -89,15 +85,15 @@ export default function DressCodePage() {
       </div>
 
       {/* Do not wear */}
-      <section className="rounded-lg border border-border bg-surface-1 p-6">
-        <h2 className="text-xl">Do Not Wear</h2>
+      <section>
+        <h2 className="section-title border-b border-border pb-3">Do not wear</h2>
         <ul className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-2">
           {DONT.map((t) => (
             <li
               key={t}
-              className="flex items-start gap-3 text-sm leading-relaxed text-foreground"
+              className="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-foreground/85"
             >
-              <X className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+              <X className="mt-1 h-4 w-4 shrink-0 text-destructive" />
               <span>{t}</span>
             </li>
           ))}

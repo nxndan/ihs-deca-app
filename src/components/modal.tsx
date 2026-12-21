@@ -38,7 +38,7 @@ export function Modal({ open, onClose, title, children }: Props) {
       <button
         aria-label="Close"
         onClick={onClose}
-        className="absolute inset-0 cursor-default bg-black/65 backdrop-blur-sm"
+        className="absolute inset-0 cursor-default bg-black/65"
       />
 
       {/* Panel */}
@@ -54,7 +54,7 @@ export function Modal({ open, onClose, title, children }: Props) {
           <button
             onClick={onClose}
             aria-label="Close"
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
           >
             <X className="h-5 w-5" />
           </button>

@@ -229,7 +229,7 @@ export function PrecompClusters() {
         <h2 className="text-2xl font-semibold tracking-tight text-foreground">
           {active.name}
         </h2>
-        <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-muted-foreground/70">
+        <span className="shrink-0 text-xs text-muted-foreground/70">
           {count(active)} resources
         </span>
       </div>
@@ -252,7 +252,7 @@ export function PrecompClusters() {
                       {l.label}
                     </span>
                     <span className="flex shrink-0 items-center gap-2.5">
-                      <span className="hidden font-mono text-[10px] uppercase tracking-wider text-muted-foreground/50 sm:inline">
+                      <span className="hidden text-xs text-muted-foreground/50 sm:inline">
                         {l.meta}
                       </span>
                       <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-foreground" />

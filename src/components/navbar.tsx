@@ -9,7 +9,7 @@ import { RESOURCE_MENU } from "@/data/resources";
 
 /** Primary navigation destinations. */
 const NAV_LINKS = [
-  { href: "/", label: "Announcements" },
+  { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
   { href: "/rec", label: "LOR Request" },
   { href: "/market", label: "Store Signups" },
@@ -32,7 +32,7 @@ function Underline({ active }: { active: boolean }) {
   return (
     <span
       className={cn(
-        "pointer-events-none absolute inset-x-3 -bottom-px h-0.5 bg-royal transition-opacity duration-150",
+        "pointer-events-none absolute inset-x-3 -bottom-px h-0.5 bg-gold transition-opacity duration-150",
         active ? "opacity-100" : "opacity-0 group-hover:opacity-40"
       )}
     />
@@ -55,15 +55,10 @@ export function Navbar() {
           <img
             src="/ihs-knight.png"
             alt="IHS DECA"
-            className="h-9 w-auto transition-opacity duration-150 group-hover:opacity-80"
+            className="h-8 w-auto transition-opacity duration-150 group-hover:opacity-80"
           />
-          <span className="flex flex-col leading-none">
-            <span className="text-[15px] font-bold tracking-tight text-foreground">
-              IHS DECA
-            </span>
-            <span className="eyebrow mt-1 text-[9px] tracking-[0.24em]">
-              Independence HS
-            </span>
+          <span className="font-display text-[22px] font-extrabold leading-none text-foreground">
+            IHS DECA
           </span>
         </Link>
 
@@ -91,7 +86,7 @@ export function Navbar() {
 
                   {/* Dropdown */}
                   <div className="invisible absolute right-0 top-full z-50 pt-2 opacity-0 transition-opacity duration-150 group-hover/res:visible group-hover/res:opacity-100">
-                    <div className="w-[520px] rounded-lg border border-border bg-surface-1 p-2 shadow-2xl shadow-black/40">
+                    <div className="w-[520px] rounded-lg border border-border bg-surface-1 p-2 shadow-xl shadow-black/30">
                       <div className="grid grid-cols-2 gap-1">
                         {RESOURCE_MENU.map((c) => (
                           <div
@@ -160,7 +155,7 @@ export function Navbar() {
             </button>
 
             <div className="invisible absolute right-0 top-full z-50 pt-2 opacity-0 transition-opacity duration-150 group-hover/other:visible group-hover/other:opacity-100 group-focus-within/other:visible group-focus-within/other:opacity-100">
-              <div className="w-52 rounded-lg border border-border bg-surface-1 p-1.5 shadow-2xl shadow-black/40">
+              <div className="w-52 rounded-lg border border-border bg-surface-1 p-1.5 shadow-xl shadow-black/30">
                 {OTHER_LINKS.map((l) => (
                   <Link
                     key={l.href}

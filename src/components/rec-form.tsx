@@ -7,7 +7,7 @@ import { REC_SECTIONS, REC_FIELDS, type Field } from "@/data/rec-questions";
 type Values = Record<string, string | string[]>;
 
 const inputBase =
-  "w-full rounded-lg border border-white/12 bg-white/[0.03] px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-purple-bright/50";
+  "w-full rounded-lg border border-border bg-surface-1 px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-royal";
 
 export function RecForm() {
   const [values, setValues] = useState<Values>({});
@@ -68,7 +68,7 @@ export function RecForm() {
   if (status === "sent") {
     return (
       <div className="glass-edge rounded-2xl p-8 text-center">
-        <CheckCircle2 className="mx-auto h-12 w-12 text-violet-glow" />
+        <CheckCircle2 className="mx-auto h-12 w-12 text-gold" />
         <h2 className="mt-4 font-heading text-2xl font-bold">Request sent</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
           Your questionnaire has been emailed to Mr. Chiles. He&apos;ll follow up
@@ -120,7 +120,7 @@ export function RecForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="shimmer glow-purple inline-flex min-h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-purple to-magenta px-6 text-sm font-semibold text-white transition-transform hover:scale-[1.03] disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-royal px-6 text-sm font-semibold text-white transition-transform disabled:cursor-not-allowed disabled:opacity-70"
         >
           {status === "sending" ? (
             <>
@@ -201,8 +201,8 @@ function FieldRow({
                 onClick={() => onChange(opt)}
                 className={`min-h-11 rounded-lg border px-4 text-sm font-medium transition-colors ${
                   active
-                    ? "border-purple-bright/60 bg-purple/20 text-foreground"
-                    : "border-white/12 text-muted-foreground hover:border-purple-bright/40 hover:text-foreground"
+                    ? "border-royal bg-royal/15 text-foreground"
+                    : "border-border text-muted-foreground hover:border-royal hover:text-foreground"
                 }`}
               >
                 {opt}
@@ -230,18 +230,18 @@ function FieldRow({
                 onClick={() => onToggle(opt)}
                 className={`flex min-h-11 items-center gap-2.5 rounded-lg border px-3.5 py-2 text-left text-sm transition-colors ${
                   checked
-                    ? "border-purple-bright/60 bg-purple/15 text-foreground"
-                    : "border-white/12 text-muted-foreground hover:border-purple-bright/40"
+                    ? "border-royal bg-royal/15 text-foreground"
+                    : "border-border text-muted-foreground hover:border-royal"
                 }`}
               >
                 <span
                   className={`grid h-4 w-4 shrink-0 place-items-center rounded border ${
                     checked
-                      ? "border-transparent bg-gradient-to-br from-purple to-magenta"
-                      : "border-white/25"
+                      ? "border-transparent bg-royal"
+                      : "border-border-strong"
                   }`}
                 >
-                  {checked && <CheckCircle2 className="h-3 w-3 text-white" />}
+                  {checked && <CheckCircle2 className="h-3 w-3 text-foreground" />}
                 </span>
                 {opt}
               </button>

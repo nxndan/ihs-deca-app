@@ -2,7 +2,7 @@ import Link from "next/link";
 import {Mail, Globe } from "lucide-react";
 
 const FOOTER_LINKS = [
-  { href: "/", label: "Announcements" },
+  { href: "/", label: "Home" },
   { href: "/menu", label: "Menu" },
   { href: "/rec", label: "LOR Request" },
   { href: "/market", label: "Store Signups" },
@@ -37,10 +37,7 @@ export function Footer() {
 
   return (
     <footer className="mt-20">
-      {/* Neon hairline above the footer */}
-      <div className="brand-hairline" />
-
-      <div className="glass border-x-0 border-b-0">
+      <div className="border-t border-border bg-surface-1">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
             {/* Brand column */}
@@ -49,15 +46,16 @@ export function Footer() {
                 <img
                   src="/ihs-knight.png"
                   alt="IHS DECA"
-                  className="h-11 w-auto drop-shadow-[0_0_12px_rgba(168,85,247,0.5)]"
+                  className="h-10 w-auto"
                 />
-                <span className="font-heading text-base font-bold tracking-tight">
-                  IHS <span className="text-gradient-brand">DECA</span>
+                <span className="font-display text-2xl font-extrabold leading-none">
+                  IHS DECA
                 </span>
               </div>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                preparing emerging leaders and
-                entrepreneurs in marketing, finance, hospitality, and management.
+                Independence High School&apos;s DECA chapter in Frisco, Texas.
+                Preparing students for careers in marketing, finance,
+                hospitality, and management.
               </p>
 
               {/* Social links */}
@@ -67,7 +65,7 @@ export function Footer() {
                     key={label}
                     href={href}
                     aria-label={label}
-                    className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-transparent hover:text-white hover:glow-purple"
+                    className="grid h-9 w-9 place-items-center rounded-md border border-border text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
@@ -77,7 +75,7 @@ export function Footer() {
 
             {/* Quick links */}
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              <h3 className="text-sm font-semibold text-foreground">
                 Explore
               </h3>
               <ul className="mt-4 space-y-2.5">
@@ -96,14 +94,14 @@ export function Footer() {
 
             {/* Partners */}
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              <h3 className="text-sm font-semibold text-foreground">
                 Our Partners
               </h3>
               <div className="mt-4 flex flex-col gap-3">
                 {PARTNERS.map((p) => (
                   <div
                     key={p.name}
-                    className="flex h-16 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] px-4"
+                    className="flex h-16 items-center justify-center rounded-md bg-white px-4"
                   >
                     <img
                       src={p.src}
@@ -117,9 +115,9 @@ export function Footer() {
           </div>
 
           {/* Copyright bar */}
-          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-muted-foreground sm:flex-row">
+          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
             <p>© {year} Independence High School DECA. All rights reserved.</p>
-            <p>Follow @ihsknightsdeca on Instagram</p>
+            <p>@ihsknightsdeca on Instagram</p>
           </div>
         </div>
       </div>

@@ -21,19 +21,6 @@ export const dynamic = "force-dynamic";
 // ------------------------------------------------------------------
 // Inline icons (no external icon libraries)
 // ------------------------------------------------------------------
-function StoreIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M3 9l1.5-4.5A2 2 0 0 1 6.4 3h11.2a2 2 0 0 1 1.9 1.5L21 9M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9M3 9h18M8 21v-6h8v6"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 function LockIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
@@ -121,32 +108,32 @@ function ShiftPanel({
   return (
     <div
       className={[
-        "flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur",
+        "flex flex-col rounded-lg border border-border bg-surface-1 p-4",
         isClosed ? "opacity-60" : "",
       ].join(" ")}
     >
       {/* Shift header */}
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="flex items-center gap-1.5 text-sm font-semibold text-white">
-            <Icon className="h-4 w-4 shrink-0 text-purple-300" />
+          <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+            <Icon className="h-4 w-4 shrink-0 text-gold" />
             {shift.label}
           </div>
-          <div className="mt-0.5 whitespace-nowrap font-mono text-[11px] text-slate-400">
+          <div className="mt-0.5 whitespace-nowrap text-[11px] text-muted-foreground">
             {shift.time}
           </div>
         </div>
         {isClosed ? (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-surface-2 px-2 py-0.5 text-xs font-semibold text-muted-foreground">
             <LockIcon className="h-3 w-3" />
             Closed
           </span>
         ) : volFull ? (
-          <span className="shrink-0 rounded-full border border-purple-400/40 bg-purple-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-purple-200">
+          <span className="shrink-0 rounded-full border border-royal bg-royal/15 px-2 py-0.5 text-xs font-semibold text-foreground">
             Full {cap}/{cap}
           </span>
         ) : (
-          <span className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-300">
+          <span className="shrink-0 rounded-full border border-border bg-surface-2 px-2 py-0.5 text-xs font-semibold text-muted-foreground">
             {volFilled}/{cap}
           </span>
         )}
@@ -173,9 +160,9 @@ function ShiftPanel({
           return (
             <li
               key={i}
-              className="flex items-center gap-2 rounded-xl border border-dashed border-white/10 px-3 py-2 text-sm text-slate-500"
+              className="flex items-center gap-2 rounded-xl border border-dashed border-border px-3 py-2 text-sm text-muted-foreground/80"
             >
-              <span className="h-5 w-5 shrink-0 rounded-full border border-dashed border-white/20" />
+              <span className="h-5 w-5 shrink-0 rounded-full border border-dashed border-border-strong" />
               {isClosed ? "—" : "Open slot"}
             </li>
           );
@@ -185,16 +172,16 @@ function ShiftPanel({
       {/* Volunteer action */}
       <div className="mt-3">
         {isClosed ? (
-          <p className="rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2 text-center text-[11px] text-slate-500">
+          <p className="rounded-xl border border-border bg-surface-1 px-3 py-2 text-center text-[11px] text-muted-foreground/80">
             Slot closed
           </p>
         ) : volFull ? (
-          <p className="rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2 text-center text-[11px] text-slate-500">
+          <p className="rounded-xl border border-border bg-surface-1 px-3 py-2 text-center text-[11px] text-muted-foreground/80">
             Shift filled
           </p>
         ) : (
           <details className="group/su">
-            <summary className="flex w-full cursor-pointer list-none items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white backdrop-blur transition-all hover:border-purple-400/40 hover:bg-white/10 [&::-webkit-details-marker]:hidden">
+            <summary className="flex w-full cursor-pointer list-none items-center justify-center gap-2 rounded-xl border border-border bg-surface-2 px-4 py-2 text-sm font-medium text-foreground transition-all hover:border-royal hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
               <PlusIcon className="h-4 w-4 transition-transform group-open/su:rotate-45" />
               Sign Up
             </summary>
@@ -208,7 +195,7 @@ function ShiftPanel({
                 required
                 placeholder="Full Name"
                 autoComplete="name"
-                className="w-full rounded-xl border border-white/10 bg-[#0a0713]/70 px-4 py-2 text-sm text-white outline-none backdrop-blur transition-colors focus:border-purple-400/60"
+                className="w-full rounded-xl border border-border bg-background px-4 py-2 text-sm text-foreground outline-none transition-colors focus:border-royal"
               />
               <input
                 name="email"
@@ -216,11 +203,11 @@ function ShiftPanel({
                 required
                 placeholder="Email"
                 autoComplete="email"
-                className="w-full rounded-xl border border-white/10 bg-[#0a0713]/70 px-4 py-2 text-sm text-white outline-none backdrop-blur transition-colors focus:border-purple-400/60"
+                className="w-full rounded-xl border border-border bg-background px-4 py-2 text-sm text-foreground outline-none transition-colors focus:border-royal"
               />
               <button
                 type="submit"
-                className="w-full rounded-xl border border-purple-400/30 bg-purple-400/10 px-4 py-2 text-sm font-semibold text-purple-100 backdrop-blur transition-all hover:border-purple-400/60 hover:bg-purple-400/20"
+                className="w-full rounded-xl border border-royal bg-royal/15 px-4 py-2 text-sm font-semibold text-foreground transition-all hover:border-royal hover:bg-royal/15"
               >
                 Claim Slot
               </button>
@@ -230,13 +217,13 @@ function ShiftPanel({
       </div>
 
       {/* Managers — compact / inconspicuous */}
-      <div className="mt-4 border-t border-white/10 pt-3">
+      <div className="mt-4 border-t border-border pt-3">
         <div className="flex items-center justify-between">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+          <span className="text-xs font-semibold text-muted-foreground/80">
             Managers
           </span>
           {!isClosed && (
-            <span className="text-[10px] font-medium text-slate-500">
+            <span className="text-xs font-medium text-muted-foreground/80">
               {mgrFilled}/{MANAGER_CAPACITY}
             </span>
           )}
@@ -262,9 +249,9 @@ function ShiftPanel({
             return (
               <li
                 key={i}
-                className="flex items-center gap-1.5 rounded-lg border border-dashed border-white/[0.08] px-2.5 py-1 text-xs text-slate-600"
+                className="flex items-center gap-1.5 rounded-lg border border-dashed border-white/[0.08] px-2.5 py-1 text-xs text-muted-foreground/80"
               >
-                <span className="h-3.5 w-3.5 shrink-0 rounded-full border border-dashed border-white/15" />
+                <span className="h-3.5 w-3.5 shrink-0 rounded-full border border-dashed border-border" />
                 {isClosed ? "—" : "Open manager slot"}
               </li>
             );
@@ -291,30 +278,23 @@ export default async function MarketPage() {
   return (
     <div className="mx-auto max-w-6xl">
       {/* Header */}
-      <header className="mb-10 flex items-start justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-purple-300 backdrop-blur">
-            <StoreIcon className="h-6 w-6" />
-          </span>
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              The Knights Market Shifts
-            </h1>
-            <p className="mt-1 text-sm text-slate-400">
-              Sign up to volunteer at The Knights Market —{" "}
-              <span className="text-slate-300">
+      <header className="page-head flex flex-wrap items-end justify-between gap-6">
+        <div>
+            <h1 className="page-title">Knights Market shifts</h1>
+            <p className="page-lede">
+              Volunteer at the Knights Market. Each shift needs{" "}
+              <span className="text-foreground">
                 {CAPACITY} volunteers ({capacityFor("morning")} in the morning) +{" "}
                 {MANAGER_CAPACITY} officers
-              </span>{" "}
-              per shift. Claim an open slot below.
+              </span>
+              . Claim an open slot below.
             </p>
-          </div>
         </div>
         <ResetWeekButton days={[...DAYS]} shifts={SHIFTS} closed={closed} />
       </header>
 
       {/* Day cards — one per row, three shifts across on wide screens */}
-      <div className="grid grid-cols-1 gap-6">
+      <div className="grid grid-cols-1 gap-12">
         {DAYS.map((day) => {
           const dd = dayData(data[day]);
           const dayFullyClosed = SHIFTS.every((sh) =>
@@ -322,30 +302,20 @@ export default async function MarketPage() {
           );
 
           return (
-            <div key={day} className="group relative">
-              {/* Card-stack layers */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 translate-y-2 rotate-[0.6deg] rounded-3xl border border-white/5 bg-[#140a28]/30 transition-transform duration-300 group-hover:translate-y-3 group-hover:rotate-[1.2deg]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 translate-y-1 -rotate-[0.5deg] rounded-3xl border border-white/5 bg-[#140a28]/45 transition-transform duration-300 group-hover:translate-y-2 group-hover:-rotate-[1deg]"
-              />
-
+            <div key={day}>
               {/* Main card */}
               <section
                 className={[
-                  "@container relative flex flex-col rounded-3xl border p-6 backdrop-blur-xl transition-all duration-300",
+                  "@container flex flex-col",
                   dayFullyClosed
-                    ? "border-white/10 bg-[#140a28]/55 opacity-70"
-                    : "border-white/10 bg-[#140a28]/70 group-hover:border-purple-400/40 group-hover:shadow-[0_24px_60px_-24px_rgba(168,85,247,0.5)]",
+                    ? "opacity-70"
+                    : "",
                 ].join(" ")}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-lg font-semibold text-white">{day}</h2>
+                  <h2 className="section-title">{day}</h2>
                   {dayFullyClosed && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-2 px-2.5 py-1 text-xs font-semibold text-muted-foreground">
                       <LockIcon className="h-3 w-3" />
                       Closed
                     </span>
@@ -370,7 +340,7 @@ export default async function MarketPage() {
         })}
       </div>
 
-      <p className="mt-8 text-center text-xs text-slate-500">
+      <p className="mt-8 text-center text-xs text-muted-foreground/80">
         Your email is shared only with the store managers, never shown publicly.
       </p>
     </div>

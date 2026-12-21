@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Expectations",
   description:
-    "Indy DECA member expectations — academics, representation, commitment, and conduct.",
+    "Indy DECA member expectations: academics, representation, commitment, and conduct.",
 };
 
 const GROUPS: { title: string; items: string[] }[] = [
@@ -44,37 +44,27 @@ const GROUPS: { title: string; items: string[] }[] = [
 export default function ExpectationsPage() {
   return (
     <div className="mx-auto max-w-4xl">
-      <header className="border-b border-border pb-8">
-        <p className="eyebrow">Indy DECA</p>
-        <h1 className="mt-3 text-4xl tracking-tight sm:text-5xl">
-          Member Expectations
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+      <header className="page-head !mb-0">
+        <h1 className="page-title">Member expectations</h1>
+        <p className="page-lede">
           The standards every member is expected to uphold when they represent
           Indy DECA.
         </p>
       </header>
 
       <div className="divide-y divide-border">
-        {GROUPS.map((group, i) => (
+        {GROUPS.map((group) => (
           <section
             key={group.title}
             className="grid gap-x-12 gap-y-5 py-10 md:grid-cols-[minmax(170px,230px)_1fr]"
           >
-            <div className="md:pt-1">
-              <span className="font-mono text-xs font-medium tracking-[0.2em] text-royal">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h2 className="mt-2 text-lg font-semibold tracking-tight">
-                {group.title}
-              </h2>
-            </div>
+            <h2 className="section-title">{group.title}</h2>
 
             <ul>
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="border-t border-border py-4 text-sm leading-relaxed text-foreground/85 first:border-t-0 first:pt-0"
+                  className="border-t border-border py-4 text-[0.9375rem] leading-relaxed text-foreground/85 first:border-t-0 first:pt-0"
                 >
                   {item}
                 </li>

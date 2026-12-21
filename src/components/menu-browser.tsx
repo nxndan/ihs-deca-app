@@ -54,15 +54,11 @@ function MenuCard({ item }: { item: MenuItem }) {
   const tag = item.clearance ? "Clearance" : CATEGORY_TAGS[item.category];
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-purple-bright/15 bg-white/[0.03] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-purple-bright/50 hover:shadow-[0_18px_45px_-24px_rgba(217,70,239,0.65)]">
-      {/* Liquid-glass image panel — transparent, faint glow lifts the product */}
-      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-white/5 p-4">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(58%_58%_at_50%_42%,rgba(168,85,247,0.16),transparent_70%)]"
-        />
+    <div className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface-1 transition-colors hover:border-border-strong">
+      {/* Product image */}
+      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-border p-4">
         {tag && (
-          <span className="absolute left-2 top-2 z-10 rounded-full border border-purple-bright/30 bg-purple/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-violet-glow backdrop-blur-sm">
+          <span className="absolute left-2 top-2 z-10 rounded-sm bg-gold px-2 py-0.5 text-xs font-semibold text-[#120f1a]">
             {tag}
           </span>
         )}
@@ -71,21 +67,21 @@ function MenuCard({ item }: { item: MenuItem }) {
           <img
             src={item.image}
             alt={item.name}
-            className="relative max-h-full max-w-full object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-105"
+            className="relative max-h-full max-w-full object-contain transition-transform duration-300"
           />
         ) : (
-          <FallbackIcon className="relative h-14 w-14 text-purple-bright/60" />
+          <FallbackIcon className="relative h-14 w-14 text-muted-foreground" />
         )}
       </div>
 
       {/* Details */}
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-heading text-base font-semibold leading-tight">
+          <h3 className="text-[0.9375rem] font-semibold leading-snug">
             {item.name}
           </h3>
           {item.badge && (
-            <span className="mt-0.5 shrink-0 rounded-full border border-purple-bright/30 bg-purple/10 px-2 py-0.5 text-[10px] font-medium text-violet-glow">
+            <span className="mt-0.5 shrink-0 rounded-sm border border-border-strong px-2 py-0.5 text-xs font-medium text-muted-foreground">
               {item.badge}
             </span>
           )}
@@ -107,7 +103,7 @@ function MenuCard({ item }: { item: MenuItem }) {
             {price(item.price)}
           </span>
           {item.priceNote && (
-            <span className="pb-0.5 font-mono text-[11px] text-muted-foreground">
+            <span className="pb-0.5 text-[11px] text-muted-foreground">
               {item.priceNote}
             </span>
           )}
@@ -176,8 +172,8 @@ export function MenuBrowser() {
                   className={cn(
                     "flex w-full items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors",
                     active
-                      ? "border-purple-bright/50 bg-purple/15 text-foreground"
-                      : "border-white/10 text-muted-foreground hover:border-purple-bright/30 hover:text-foreground"
+                      ? "border-royal bg-royal/15 text-foreground"
+                      : "border-border text-muted-foreground hover:border-royal hover:text-foreground"
                   )}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -199,7 +195,7 @@ export function MenuBrowser() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search snacks, drinks, flavors…"
-              className="w-full rounded-xl border border-white/12 bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-purple-bright/50"
+              className="w-full rounded-xl border border-border bg-surface-1 py-2.5 pl-10 pr-4 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-royal"
             />
           </div>
           <label className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
@@ -207,17 +203,17 @@ export function MenuBrowser() {
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as Sort)}
-              className="rounded-xl border border-white/12 bg-secondary px-3 py-2.5 text-sm text-foreground outline-none focus:border-purple-bright/50"
+              className="rounded-xl border border-border bg-secondary px-3 py-2.5 text-sm text-foreground outline-none focus:border-royal"
             >
               <option value="alpha">Alphabetical</option>
-              <option value="price">Price (low → high)</option>
+              <option value="price">Price (low to high)</option>
               <option value="clearance">Clearance first</option>
             </select>
           </label>
         </div>
 
         {results.length === 0 ? (
-          <p className="rounded-xl border border-white/10 bg-white/[0.02] p-8 text-center text-sm text-muted-foreground">
+          <p className="rounded-xl border border-border bg-surface-1 p-8 text-center text-sm text-muted-foreground">
             No items match “{query}”.
           </p>
         ) : (
@@ -228,11 +224,11 @@ export function MenuBrowser() {
               return (
                 <section key={section.id}>
                   <div className="mb-4 flex items-center gap-2.5">
-                    <Icon className="h-5 w-5 text-violet-glow" />
+                    <Icon className="h-5 w-5 text-gold" />
                     <h2 className="font-heading text-xl font-bold tracking-tight">
                       {section.label}
                     </h2>
-                    <span className="font-mono text-xs text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       {section.items.length}
                     </span>
                   </div>
