@@ -4,7 +4,7 @@ import { TypeLoop } from "@/components/home/type-loop";
 const TITLES = [
   "IHS DECA",
   "26-27 District 7 Chapter of the Year",
-  "Gold certified School-Based Enterprise",
+  "Gold Certified School-Based Enterprise",
 ];
 
 export default function Home() {
