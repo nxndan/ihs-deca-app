@@ -23,7 +23,7 @@ function MonthGrid() {
 
   return (
     <div>
-      <div className="mb-2 grid grid-cols-7 gap-1 text-center font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+      <div className="mb-2 grid grid-cols-7 gap-1 text-center text-[11px] text-muted-foreground">
         {WEEKDAYS.map((d) => (
           <div key={d} className="py-1">
             {d}
@@ -38,8 +38,8 @@ function MonthGrid() {
               day === null
                 ? ""
                 : day === today
-                ? "grid aspect-square place-items-center rounded-lg bg-gradient-to-br from-purple to-magenta text-sm font-semibold text-white"
-                : "grid aspect-square place-items-center rounded-lg border border-white/8 text-sm text-muted-foreground transition-colors hover:border-purple-bright/40 hover:text-foreground"
+                ? "grid aspect-square place-items-center rounded-lg bg-royal text-sm font-semibold text-foreground"
+                : "grid aspect-square place-items-center rounded-lg border border-border text-sm text-muted-foreground transition-colors hover:border-royal hover:text-foreground"
             }
           >
             {day}
@@ -62,7 +62,7 @@ export function CalendarButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="shimmer glow-purple inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple to-magenta px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
+        className="inline-flex items-center gap-2 rounded-xl bg-royal px-5 py-2.5 text-sm font-semibold text-white transition-transform"
       >
         <CalendarDays className="h-4 w-4" />
         Calendar

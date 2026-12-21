@@ -58,7 +58,7 @@ export function ResetWeekButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 backdrop-blur transition-colors hover:border-red-400/40 hover:text-white"
+        className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-border bg-surface-2 px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-red-400/40 hover:text-foreground"
       >
         <ResetIcon className="h-4 w-4" />
         Reset week
@@ -74,14 +74,14 @@ export function ResetWeekButton({
           <button
             aria-label="Close"
             onClick={() => setOpen(false)}
-            className="absolute inset-0 cursor-default bg-black/65 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default bg-black/65"
           />
-          <div className="animate-modal-in relative z-10 flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#140a28]/95 backdrop-blur-xl">
-            <div className="border-b border-white/10 p-5">
-              <h2 className="text-lg font-bold tracking-tight text-white">
+          <div className="animate-modal-in relative z-10 flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-border bg-surface-1">
+            <div className="border-b border-border p-5">
+              <h2 className="text-lg font-bold tracking-tight text-foreground">
                 Reset week & set shifts
               </h2>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-muted-foreground">
                 Saving clears <span className="text-slate-200">every signup</span>{" "}
                 (volunteers and managers) and turns off the highlighted shifts for
                 the next batch. Tap a shift to toggle it off.
@@ -96,9 +96,9 @@ export function ResetWeekButton({
                 {days.map((day) => (
                   <div
                     key={day}
-                    className="flex flex-col gap-2 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-2 rounded-xl border border-white/[0.08] bg-surface-1 p-3 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <span className="text-sm font-semibold text-white">
+                    <span className="text-sm font-semibold text-foreground">
                       {day}
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -114,7 +114,7 @@ export function ResetWeekButton({
                             defaultChecked={Boolean(closed[day]?.[s.id])}
                             className="peer sr-only"
                           />
-                          <span className="inline-flex items-center rounded-lg border border-white/12 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-slate-300 transition-colors peer-checked:border-red-400/50 peer-checked:bg-red-400/15 peer-checked:text-red-200 peer-hover:border-white/25 peer-focus-visible:ring-2 peer-focus-visible:ring-purple-400/50">
+                          <span className="inline-flex items-center rounded-lg border border-border bg-surface-1 px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors peer-checked:border-red-400/50 peer-checked:bg-red-400/15 peer-checked:text-red-200 peer-hover:border-border-strong peer-focus-visible:ring-2 peer-focus-visible:ring-purple-400/50">
                             {s.label}
                           </span>
                         </label>
@@ -122,7 +122,7 @@ export function ResetWeekButton({
                     </div>
                   </div>
                 ))}
-                <p className="pt-1 text-[11px] text-slate-500">
+                <p className="pt-1 text-[11px] text-muted-foreground/80">
                   <span className="inline-block rounded border border-red-400/50 bg-red-400/15 px-1.5 py-0.5 text-red-200">
                     Highlighted
                   </span>{" "}
@@ -130,14 +130,14 @@ export function ResetWeekButton({
                 </p>
               </div>
 
-              <div className="space-y-3 border-t border-white/10 p-5">
+              <div className="space-y-3 border-t border-border p-5">
                 <input
                   name="password"
                   type="password"
                   required
                   placeholder="Reset password"
                   aria-label="Reset password"
-                  className="w-full rounded-xl border border-white/10 bg-[#0a0713]/70 px-4 py-2 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-purple-400/60"
+                  className="w-full rounded-xl border border-border bg-background px-4 py-2 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/80 focus:border-royal"
                 />
                 {state.error && (
                   <p className="text-[11px] font-medium text-red-300">
@@ -148,7 +148,7 @@ export function ResetWeekButton({
                   <button
                     type="button"
                     onClick={() => setOpen(false)}
-                    className="flex-1 rounded-xl border border-white/10 px-4 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5"
+                    className="flex-1 rounded-xl border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-2"
                   >
                     Cancel
                   </button>

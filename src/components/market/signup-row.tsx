@@ -69,15 +69,15 @@ export function SignupRow({
     <li
       className={
         isMgr
-          ? "group/row relative flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.02] px-2.5 py-1"
-          : "group/row relative flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2"
+          ? "group/row relative flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-surface-1 px-2.5 py-1"
+          : "group/row relative flex items-center gap-2 rounded-xl border border-border bg-white/[0.05] px-3 py-2"
       }
     >
       <span
         className={
           isMgr
-            ? "grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-purple-400/30 text-purple-300"
-            : "grid h-5 w-5 shrink-0 place-items-center rounded-full border border-purple-400/40 bg-purple-400/10 text-purple-200"
+            ? "grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-royal text-gold"
+            : "grid h-5 w-5 shrink-0 place-items-center rounded-full border border-royal bg-royal/15 text-foreground"
         }
       >
         <CheckIcon className={isMgr ? "h-2 w-2" : "h-3 w-3"} />
@@ -85,7 +85,7 @@ export function SignupRow({
       <span
         className={
           isMgr
-            ? "truncate text-xs text-slate-400"
+            ? "truncate text-xs text-muted-foreground"
             : "truncate text-sm font-medium text-slate-100"
         }
       >
@@ -96,7 +96,7 @@ export function SignupRow({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Remove ${name}`}
-        className="ml-auto grid shrink-0 place-items-center rounded-md p-1 text-slate-500 opacity-0 transition-all hover:bg-red-400/15 hover:text-red-200 focus-visible:opacity-100 group-hover/row:opacity-100"
+        className="ml-auto grid shrink-0 place-items-center rounded-md p-1 text-muted-foreground/80 opacity-0 transition-all hover:bg-red-400/15 hover:text-red-200 focus-visible:opacity-100 group-hover/row:opacity-100"
       >
         <XIcon className={isMgr ? "h-3 w-3" : "h-3.5 w-3.5"} />
       </button>
@@ -111,15 +111,15 @@ export function SignupRow({
           <button
             aria-label="Close"
             onClick={() => setOpen(false)}
-            className="absolute inset-0 cursor-default bg-black/65 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default bg-black/65"
           />
-          <div className="animate-modal-in relative z-10 w-full max-w-sm rounded-2xl border border-white/10 bg-[#140a28]/95 p-6 text-left backdrop-blur-xl">
-            <h2 className="text-base font-semibold text-white">
+          <div className="animate-modal-in relative z-10 w-full max-w-sm rounded-2xl border border-border bg-surface-1 p-6 text-left">
+            <h2 className="text-base font-semibold text-foreground">
               Remove {name}?
             </h2>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-muted-foreground">
               Removes {name} from{" "}
-              <span className="text-slate-300">
+              <span className="text-muted-foreground">
                 {day} · {shiftLabel}
               </span>{" "}
               only, freeing that one slot. Enter the admin password to confirm.
@@ -138,7 +138,7 @@ export function SignupRow({
                 autoFocus
                 placeholder="Admin password"
                 aria-label="Admin password"
-                className="w-full rounded-xl border border-white/10 bg-[#0a0713]/70 px-4 py-2 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-purple-400/60"
+                className="w-full rounded-xl border border-border bg-background px-4 py-2 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/80 focus:border-royal"
               />
               {state.error && (
                 <p className="text-[11px] font-medium text-red-300">
@@ -149,7 +149,7 @@ export function SignupRow({
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="flex-1 rounded-xl border border-white/10 px-4 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5"
+                  className="flex-1 rounded-xl border border-border px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-2"
                 >
                   Cancel
                 </button>

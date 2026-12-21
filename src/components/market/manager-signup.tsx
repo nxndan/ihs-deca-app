@@ -6,7 +6,7 @@ import { handleManagerSignup } from "@/app/market/actions";
 type State = { error: string | null };
 
 const inputCls =
-  "w-full rounded-lg border border-white/10 bg-[#0a0713]/70 px-3 py-1.5 text-xs text-white outline-none backdrop-blur transition-colors focus:border-purple-400/60";
+  "w-full rounded-lg border border-border bg-background px-3 py-1.5 text-xs text-foreground outline-none transition-colors focus:border-royal";
 
 export function ManagerSignup({
   day,
@@ -22,8 +22,8 @@ export function ManagerSignup({
 
   return (
     <details className="group/mgr">
-      <summary className="flex w-full cursor-pointer list-none items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-purple-400/40 hover:text-white [&::-webkit-details-marker]:hidden">
-        <span className="text-purple-300 transition-transform group-open/mgr:rotate-45">
+      <summary className="flex w-full cursor-pointer list-none items-center justify-center gap-1.5 rounded-lg border border-border bg-surface-1 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-royal hover:text-foreground [&::-webkit-details-marker]:hidden">
+        <span className="text-gold transition-transform group-open/mgr:rotate-45">
           +
         </span>
         Manager sign-up
@@ -63,7 +63,7 @@ export function ManagerSignup({
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded-lg border border-purple-400/30 bg-purple-400/10 px-3 py-1.5 text-xs font-semibold text-purple-100 transition-all hover:border-purple-400/60 hover:bg-purple-400/20 disabled:opacity-70"
+          className="w-full rounded-lg border border-royal bg-royal/15 px-3 py-1.5 text-xs font-semibold text-foreground transition-all hover:border-royal hover:bg-royal/15 disabled:opacity-70"
         >
           {pending ? "Checking…" : "Add manager"}
         </button>

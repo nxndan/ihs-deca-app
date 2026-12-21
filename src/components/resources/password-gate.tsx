@@ -22,16 +22,15 @@ export function PasswordGate({ slug, title }: { slug: string; title: string }) {
 
   return (
     <div className="mx-auto max-w-md">
-      <div className="glass-edge rounded-2xl p-8 text-center">
-        <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl border border-purple-bright/30 bg-purple/10 text-violet-glow">
+      <div className="rounded-lg border border-border bg-surface-1 p-8">
+        <span className="grid h-11 w-11 place-items-center rounded-md border border-border-strong text-gold">
           <LockIcon />
         </span>
-        <h1 className="mt-4 font-heading text-2xl font-bold tracking-tight">
+        <h1 className="mt-5 text-4xl">
           {title}
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          This section is password-protected. Enter the {title} password to view
-          these resources.
+        <p className="mt-3 text-[0.9375rem] text-muted-foreground">
+          Enter the {title} password to see these resources.
         </p>
 
         <form action={formAction} className="mt-6 space-y-3 text-left">
@@ -43,7 +42,7 @@ export function PasswordGate({ slug, title }: { slug: string; title: string }) {
             autoFocus
             placeholder="Enter password"
             aria-label="Password"
-            className="w-full rounded-xl border border-white/12 bg-[#0a0713]/70 px-4 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-purple-bright/60"
+            className="field"
           />
           {state.error && (
             <p className="text-sm text-destructive">{state.error}</p>
@@ -51,13 +50,13 @@ export function PasswordGate({ slug, title }: { slug: string; title: string }) {
           <button
             type="submit"
             disabled={pending}
-            className="shimmer glow-purple w-full rounded-xl bg-gradient-to-r from-purple to-magenta px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02] disabled:opacity-70"
+            className="btn-primary h-11 w-full"
           >
             {pending ? "Checking…" : "Unlock"}
           </button>
         </form>
       </div>
-      <p className="mt-4 text-center text-xs text-muted-foreground">
+      <p className="mt-4 text-sm text-muted-foreground">
         Don&apos;t have the password? Ask an officer or Mr. Chiles.
       </p>
     </div>

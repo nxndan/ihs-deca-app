@@ -1,7 +1,7 @@
 import type { Block, ListItem } from "@/data/resources";
 
 const linkCls =
-  "font-medium text-violet-glow underline decoration-purple-bright/40 underline-offset-2 transition-colors hover:text-foreground break-words";
+  "font-medium text-foreground underline decoration-gold/60 underline-offset-4 transition-colors hover:decoration-gold break-words";
 
 // Parse inline [label](url) links and **bold** into React nodes.
 function inline(text: string): React.ReactNode[] {
@@ -39,10 +39,10 @@ function List({ items }: { items: ListItem[] }) {
         const sub = typeof item === "string" ? undefined : item.sub;
         return (
           <li key={i} className="text-sm leading-relaxed text-muted-foreground">
-            <span className="mr-2 text-purple-bright/70">–</span>
+            <span className="mr-2 text-muted-foreground">–</span>
             {inline(text)}
             {sub && sub.length > 0 && (
-              <div className="mt-1.5 ml-5 border-l border-white/10 pl-4">
+              <div className="mt-1.5 ml-5 border-l border-border pl-4">
                 <List items={sub} />
               </div>
             )}
@@ -79,7 +79,7 @@ export function ResourceBlocks({ blocks }: { blocks: Block[] }) {
             return (
               <div
                 key={i}
-                className="rounded-xl border border-purple-bright/25 bg-purple/10 p-4 text-sm leading-relaxed text-violet-glow"
+                className="border-l-2 border-gold bg-surface-1 px-4 py-3 text-sm leading-relaxed text-foreground"
               >
                 {inline(b.text)}
               </div>
@@ -88,7 +88,7 @@ export function ResourceBlocks({ blocks }: { blocks: Block[] }) {
             return (
               <div
                 key={i}
-                className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
+                className="rounded-xl border border-border bg-surface-1 p-4"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-semibold text-foreground">
@@ -105,13 +105,13 @@ export function ResourceBlocks({ blocks }: { blocks: Block[] }) {
                   {b.user && (
                     <>
                       <dt className="text-muted-foreground">Username</dt>
-                      <dd className="font-mono text-foreground">{b.user}</dd>
+                      <dd className="text-foreground">{b.user}</dd>
                     </>
                   )}
                   {b.pass && (
                     <>
                       <dt className="text-muted-foreground">Password</dt>
-                      <dd className="font-mono text-foreground">{b.pass}</dd>
+                      <dd className="text-foreground">{b.pass}</dd>
                     </>
                   )}
                 </dl>
@@ -128,7 +128,7 @@ export function ResourceBlocks({ blocks }: { blocks: Block[] }) {
                 {b.items.map((l, j) => (
                   <li
                     key={j}
-                    className="rounded-xl border border-white/10 bg-white/[0.02] p-3 transition-colors hover:border-purple-bright/40"
+                    className="rounded-xl border border-border bg-surface-1 p-3 transition-colors hover:border-royal"
                   >
                     <a href={l.href} target="_blank" rel="noreferrer" className={linkCls}>
                       {l.label} ↗
@@ -146,11 +146,11 @@ export function ResourceBlocks({ blocks }: { blocks: Block[] }) {
             return (
               <div
                 key={i}
-                className="overflow-x-auto rounded-xl border border-white/10"
+                className="overflow-x-auto rounded-xl border border-border"
               >
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-white/10 bg-white/[0.03]">
+                    <tr className="border-b border-border bg-surface-1">
                       {b.head.map((h, j) => (
                         <th
                           key={j}
@@ -163,7 +163,7 @@ export function ResourceBlocks({ blocks }: { blocks: Block[] }) {
                   </thead>
                   <tbody>
                     {b.rows.map((row, r) => (
-                      <tr key={r} className="border-b border-white/5 last:border-0">
+                      <tr key={r} className="border-b border-border last:border-0">
                         {row.map((cell, c) => (
                           <td
                             key={c}

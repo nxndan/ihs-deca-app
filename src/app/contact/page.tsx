@@ -1,28 +1,24 @@
 import type { Metadata } from "next";
-import { Mail, Users, Store, Trophy, Megaphone, MessageCircle } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Independence DECA — reach the officer team for general inquiries, membership, Knights Market, competition, and marketing.",
+    "Contact Independence DECA: reach the officer team for general inquiries, membership, Knights Market, competition, and marketing.",
 };
 
 type Contact = { label?: string; emails: string[] };
 type Group = {
   title: string;
-  icon: React.ComponentType<{ className?: string }>;
   contacts: Contact[];
 };
 
 const GROUPS: Group[] = [
   {
     title: "General Inquiries",
-    icon: Mail,
     contacts: [{ emails: ["varnit.khare.254@k12.friscoisd.org"] }],
   },
   {
     title: "Membership Team",
-    icon: Users,
     contacts: [
       {
         emails: [
@@ -34,7 +30,6 @@ const GROUPS: Group[] = [
   },
   {
     title: "Knights Market / SBE Team",
-    icon: Store,
     contacts: [
       {
         emails: [
@@ -47,7 +42,6 @@ const GROUPS: Group[] = [
   },
   {
     title: "Competition Team",
-    icon: Trophy,
     contacts: [
       {
         label: "General Competition Information",
@@ -85,7 +79,6 @@ const GROUPS: Group[] = [
   },
   {
     title: "Marketing Team",
-    icon: Megaphone,
     contacts: [
       {
         emails: [
@@ -101,35 +94,25 @@ function EmailLink({ email }: { email: string }) {
   return (
     <a
       href={`mailto:${email}`}
-      className="break-all text-sm font-medium text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:text-royal hover:decoration-royal"
+      className="break-all text-[0.9375rem] text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-gold"
     >
       {email}
     </a>
   );
 }
 
-function ContactCard({ group }: { group: Group }) {
-  const Icon = group.icon;
+function ContactRow({ group }: { group: Group }) {
   return (
-    <section className="rounded-lg border border-border bg-surface-1 p-6">
-      <div className="flex items-center gap-2.5">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-border bg-surface-2 text-royal">
-          <Icon className="h-4.5 w-4.5" />
-        </span>
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">
-          {group.title}
-        </h2>
-      </div>
+    <section className="grid gap-x-12 gap-y-4 py-8 md:grid-cols-[220px_1fr]">
+      <h2 className="section-title">{group.title}</h2>
 
-      <div className="mt-5 space-y-4">
+      <div className="space-y-5">
         {group.contacts.map((c, i) => (
           <div key={i}>
             {c.label && (
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                {c.label}
-              </p>
+              <p className="text-sm text-muted-foreground">{c.label}</p>
             )}
-            <div className={`flex flex-col gap-1 ${c.label ? "mt-1.5" : ""}`}>
+            <div className={`flex flex-col gap-1 ${c.label ? "mt-1" : ""}`}>
               {c.emails.map((email) => (
                 <EmailLink key={email} email={email} />
               ))}
@@ -143,27 +126,19 @@ function ContactCard({ group }: { group: Group }) {
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-4xl space-y-10">
-      <header>
-        <p className="eyebrow">Independence DECA</p>
-        <h1 className="mt-3 text-4xl tracking-tight sm:text-5xl">Contact</h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-          Have a question? Reach out to the right team below, or message any
-          officer directly on SportsYou.
+    <div className="mx-auto max-w-4xl">
+      <header className="page-head">
+        <h1 className="page-title">Contact</h1>
+        <p className="page-lede">
+          Email the team that handles your question, or message any officer
+          on SportsYou.
         </p>
       </header>
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="divide-y divide-border">
         {GROUPS.map((group) => (
-          <ContactCard key={group.title} group={group} />
+          <ContactRow key={group.title} group={group} />
         ))}
-      </div>
-
-      <div className="rounded-lg border border-border border-l-2 border-l-royal bg-surface-1 p-5">
-        <div className="flex items-center gap-2.5 text-base font-semibold text-foreground">
-          <MessageCircle className="h-4.5 w-4.5 text-royal" />
-          Prefer chat? Message any officer on SportsYou.
-        </div>
       </div>
     </div>
   );

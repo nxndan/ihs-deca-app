@@ -6,30 +6,28 @@ import { MARKET_INFO } from "@/data/menu";
 export const metadata: Metadata = {
   title: "Menu",
   description:
-    "The Knights' Market menu — snacks, drinks, and merch with current prices, hours, and payment options.",
+    "The Knights' Market menu: snacks, drinks, and merch with current prices, hours, and payment options.",
 };
 
 export default function MenuPage() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {/* Header */}
-      <header>
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-violet-glow">
-          Independence DECA
+      <header className="page-head !mb-0">
+        <h1 className="page-title">Knights&apos; Market</h1>
+        <p className="page-lede">
+          Snacks, drinks, and merch from the chapter&apos;s student-run store.
         </p>
-        <h1 className="mt-2 font-heading text-4xl font-bold tracking-tight sm:text-5xl">
-          Knights&apos; <span className="text-gradient-brand">Market</span>
-        </h1>
       </header>
 
       {/* Hours + payment info */}
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="glass-edge rounded-2xl p-5">
-          <div className="flex items-center gap-2 text-sm font-semibold">
-            <Clock className="h-4 w-4 text-violet-glow" />
+      <div className="grid gap-10 sm:grid-cols-2">
+        <div>
+          <h2 className="section-title flex items-center gap-2 border-b border-border pb-3">
+            <Clock className="h-5 w-5 text-gold" />
             Hours
-          </div>
-          <ul className="mt-3 space-y-2">
+          </h2>
+          <ul className="mt-4 space-y-2">
             {MARKET_INFO.hours.map((h) => (
               <li
                 key={h.days}
@@ -42,18 +40,18 @@ export default function MenuPage() {
           </ul>
         </div>
 
-        <div className="glass-edge rounded-2xl p-5">
-          <div className="flex items-center gap-2 text-sm font-semibold">
-            <Wallet className="h-4 w-4 text-violet-glow" />
+        <div>
+          <h2 className="section-title flex items-center gap-2 border-b border-border pb-3">
+            <Wallet className="h-5 w-5 text-gold" />
             Payment
-          </div>
-          <ul className="mt-3 space-y-2">
+          </h2>
+          <ul className="mt-4 space-y-2">
             {MARKET_INFO.payments.map((p) => (
               <li
                 key={p}
                 className="flex items-start gap-2 text-sm text-muted-foreground"
               >
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-purple to-magenta" />
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted-foreground" />
                 {p}
               </li>
             ))}
