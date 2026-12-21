@@ -76,7 +76,7 @@ export function SignupRow({
       <span
         className={
           isMgr
-            ? "grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-royal text-gold"
+            ? "grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full border border-royal text-royal-bright"
             : "grid h-5 w-5 shrink-0 place-items-center rounded-full border border-royal bg-royal/15 text-foreground"
         }
       >

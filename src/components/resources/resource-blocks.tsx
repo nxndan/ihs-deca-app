@@ -1,7 +1,7 @@
 import type { Block, ListItem } from "@/data/resources";
 
 const linkCls =
-  "font-medium text-foreground underline decoration-gold/60 underline-offset-4 transition-colors hover:decoration-gold break-words";
+  "font-medium text-foreground underline decoration-royal-bright/60 underline-offset-4 transition-colors hover:decoration-royal-bright break-words";
 
 // Parse inline [label](url) links and **bold** into React nodes.
 function inline(text: string): React.ReactNode[] {
@@ -79,7 +79,7 @@ export function ResourceBlocks({ blocks }: { blocks: Block[] }) {
             return (
               <div
                 key={i}
-                className="border-l-2 border-gold bg-surface-1 px-4 py-3 text-sm leading-relaxed text-foreground"
+                className="border-l-2 border-royal-bright bg-surface-1 px-4 py-3 text-sm leading-relaxed text-foreground"
               >
                 {inline(b.text)}
               </div>

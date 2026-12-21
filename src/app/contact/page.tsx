@@ -94,7 +94,7 @@ function EmailLink({ email }: { email: string }) {
   return (
     <a
       href={`mailto:${email}`}
-      className="break-all text-[0.9375rem] text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-gold"
+      className="break-all text-[0.9375rem] text-foreground underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-royal-bright"
     >
       {email}
     </a>

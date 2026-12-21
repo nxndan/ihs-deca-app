@@ -23,7 +23,7 @@ export function ManagerSignup({
   return (
     <details className="group/mgr">
       <summary className="flex w-full cursor-pointer list-none items-center justify-center gap-1.5 rounded-lg border border-border bg-surface-1 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-royal hover:text-foreground [&::-webkit-details-marker]:hidden">
-        <span className="text-gold transition-transform group-open/mgr:rotate-45">
+        <span className="text-royal-bright transition-transform group-open/mgr:rotate-45">
           +
         </span>
         Manager sign-up

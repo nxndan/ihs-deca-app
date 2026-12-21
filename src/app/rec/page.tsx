@@ -27,7 +27,7 @@ export default function RecPage() {
           Please also send your educational résumé and/or vitae to{" "}
           <a
             href={RESUME_MAILTO}
-            className="font-medium text-foreground underline decoration-gold underline-offset-4"
+            className="font-medium text-foreground underline decoration-royal-bright underline-offset-4"
           >
             Mr. Chiles via email
           </a>

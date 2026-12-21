@@ -3,7 +3,6 @@ import { Big_Shoulders, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { RouteLoader } from "@/components/route-loader";
 import { CookieConsent } from "@/components/cookie-consent";
 
 // Body + UI.
@@ -35,9 +34,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`dark ${body.variable} ${display.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col overflow-x-clip">
-        {/* Page-transition loading screen (≥1s, Knights mark + "loading"). */}
-        <RouteLoader />
-
         <Navbar />
 
         {/* Dynamic page area */}

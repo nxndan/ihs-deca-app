@@ -23,7 +23,7 @@ export function PasswordGate({ slug, title }: { slug: string; title: string }) {
   return (
     <div className="mx-auto max-w-md">
       <div className="rounded-lg border border-border bg-surface-1 p-8">
-        <span className="grid h-11 w-11 place-items-center rounded-md border border-border-strong text-gold">
+        <span className="grid h-11 w-11 place-items-center rounded-md border border-border-strong text-royal-bright">
           <LockIcon />
         </span>
         <h1 className="mt-5 text-4xl">
